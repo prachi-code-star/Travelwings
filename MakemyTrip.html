@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Booking Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .page-container {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: #f5f7fa;
+    }
+    
+    /* Header */
+    .main-header {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      padding: 16px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 800;
+    }
+    
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: white;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e40af;
+      font-size: 24px;
+    }
+    
+    .nav-menu {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    
+    .nav-item {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    
+    .nav-item:hover {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+    
+    .login-button {
+      background: white;
+      color: #1e40af;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .login-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+    }
+    
+    /* Hero */
+    .hero-area {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+      padding: 80px 0 160px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-area::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100px;
+      background: linear-gradient(to top, rgba(245,247,250,0.3), transparent);
+    }
+    
+    .hero-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.08;
+      background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px),
+                        radial-gradient(circle at 80% 80%, white 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+    }
+    
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.2;
+      text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .hero-subtitle {
+      font-size: 22px;
+      opacity: 0.95;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+    
+    .hero-tagline {
+      font-size: 16px;
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+    
+    /* Booking Card */
+    .booking-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+      margin-top: -120px;
+      position: relative;
+      z-index: 100;
+      overflow: hidden;
+    }
+    
+    .tabs-container {
+      display: flex;
+      background: linear-gradient(to bottom, #f8fafc, white);
+      border-bottom: 2px solid #e2e8f0;
+      padding: 0;
+      overflow-x: auto;
+    }
+    
+    .tab-item {
+      background: transparent;
+      border: none;
+      padding: 20px 32px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+    
+    .tab-item:hover {
+      color: #1e40af;
+      background: rgba(30, 64, 175, 0.05);
+    }
+    
+    .tab-item.active {
+      color: #1e40af;
+      background: white;
+      border-bottom-color: #1e40af;
+    }
+    
+    .tab-item i {
+      font-size: 22px;
+    }
+    
+    .booking-content {
+      padding: 40px;
+    }
+    
+    .trip-options {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    
+    .radio-choice {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    
+    .radio-choice input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #1e40af;
+    }
+    
+    .radio-choice label {
+      font-weight: 600;
+      cursor: pointer;
+      margin: 0;
+      color: #334155;
+      font-size: 15px;
+    }
+    
+    .form-field {
+      position: relative;
+      margin-bottom: 24px;
+    }
+    
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    
+    .field-input {
+      width: 100%;
+      padding: 16px 16px 16px 52px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s;
+      background: white;
+      color: #1e293b;
+      font-weight: 500;
+    }
+    
+    .field-input:focus {
+      outline: none;
+      border-color: #1e40af;
+      box-shadow: 0 0 0 4px rgba(30, 64, 175, 0.1);
+    }
+    
+    .field-input::placeholder {
+      color: #94a3b8;
+    }
+    
+    .input-icon {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      color: #1e40af;
+      font-size: 22px;
+    }
+    
+    .search-button {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      border: none;
+      padding: 18px 56px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+      text-transform: uppercase;
+    }
+    
+    .search-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(30, 64, 175, 0.4);
+    }
+    
+    .search-button:active {
+      transform: translateY(-1px);
+    }
+    
+    /* Offers */
+    .offers-area {
+      padding: 80px 0;
+      background: white;
+    }
+    
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+    
+    .section-subtitle {
+      color: #64748b;
+      font-size: 18px;
+      margin-bottom: 48px;
+    }
+    
+    .offer-box {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: all 0.4s;
+      height: 100%;
+      border: 2px solid #f1f5f9;
+    }
+    
+    .offer-box:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      border-color: #1e40af;
+    }
+    
+    .offer-visual {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .offer-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+      z-index: 10;
+    }
+    
+    .offer-details {
+      padding: 28px;
+    }
+    
+    .offer-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    
+    .offer-text {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .offer-link {
+      color: #1e40af;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+    
+    .offer-link:hover {
+      gap: 12px;
+      color: #3b82f6;
+    }
+    
+    /* Destinations */
+    .destinations-area {
+      padding: 80px 0;
+      background: #f8fafc;
+    }
+    
+    .destination-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 320px;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    
+    .destination-box:hover {
+      transform: scale(1.03);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+    }
+    
+    .destination-visual {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .destination-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      color: white;
+    }
+    
+    .destination-name {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    
+    .destination-price {
+      font-size: 18px;
+      opacity: 0.95;
+    }
+    
+    /* Why Choose */
+    .features-area {
+      padding: 80px 0;
+      background: white;
+    }
+    
+    .feature-item {
+      text-align: center;
+      padding: 40px 28px;
+      background: #f8fafc;
+      border-radius: 16px;
+      transition: all 0.3s;
+      height: 100%;
+      border: 2px solid transparent;
+    }
+    
+    .feature-item:hover {
+      background: white;
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+      border-color: #dbeafe;
+    }
+    
+    .feature-icon {
+      width: 88px;
+      height: 88px;
+      background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 40px;
+      color: #1e40af;
+    }
+    
+    .feature-name {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    
+    .feature-info {
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    
+    /* Footer */
+    .main-footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 64px 0 32px;
+    }
+    
+    .footer-heading {
+      color: white;
+      font-weight: 800;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 15px;
+      transition: color 0.3s;
+    }
+    
+    .footer-link:hover {
+      color: white;
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid #334155;
+      padding-top: 32px;
+      margin-top: 48px;
+      text-align: center;
+      color: #94a3b8;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    
+    .social-link {
+      width: 44px;
+      height: 44px;
+      background: #1e293b;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 18px;
+    }
+    
+    .social-link:hover {
+      background: #1e40af;
+      transform: translateY(-4px);
+      color: white;
+    }
+    
+    /* Toast Notification */
+    .toast-notify {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: white;
+      padding: 20px 28px;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 9999;
+      animation: slideInFromRight 0.4s ease;
+      border-left: 5px solid #1e40af;
+      min-width: 300px;
+    }
+    
+    @keyframes slideInFromRight {
+      from {
+        transform: translateX(500px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    .toast-icon {
+      font-size: 28px;
+      color: #1e40af;
+    }
+    
+    .toast-text {
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 42px;
+      }
+      
+      .hero-subtitle {
+        font-size: 18px;
+      }
+      
+      .booking-content {
+        padding: 28px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 32px;
+      }
+      
+      .hero-subtitle {
+        font-size: 16px;
+      }
+      
+      .tab-item {
+        padding: 16px 20px;
+        font-size: 14px;
+      }
+      
+      .booking-content {
+        padding: 20px;
+      }
+      
+      .nav-menu {
+        gap: 12px;
+      }
+      
+      .nav-item {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      
+      .section-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="page-container"><!-- Header -->
+   <header class="main-header">
+    <div class="container">
+     <div class="d-flex justify-content-between align-items-center"><a href="#" class="brand-logo">
+       <div class="brand-icon"><i class="bi bi-airplane-engines"></i>
+       </div><span id="siteName">TravelWings</span> </a>
+      <nav class="nav-menu"><a href="#" class="nav-item">My Trips</a> <a href="#" class="nav-item">Offers</a> <a href="#" class="nav-item">Help</a> <button class="login-button">Login</button>
+      </nav>
+     </div>
+    </div>
+   </header><!-- Hero -->
+   <section class="hero-area">
+    <div class="hero-pattern"></div>
+    <div class="container">
+     <div class="hero-content">
+      <h1 class="hero-title" id="heroHeading">Explore the World with Confidence</h1>
+      <p class="hero-subtitle" id="heroSubheading">Book flights, hotels, and holiday packages at unbeatable prices</p>
+      <p class="hero-tagline" id="tagline">Your trusted travel partner for memorable journeys</p>
+     </div>
+    </div>
+   </section><!-- Booking Card -->
+   <div class="container">
+    <div class="booking-card">
+     <div class="tabs-container"><button class="tab-item active" data-tab="flights"> <i class="bi bi-airplane"></i> <span id="flightTab">Flights</span> </button> <button class="tab-item" data-tab="hotels"> <i class="bi bi-building"></i> <span id="hotelTab">Hotels</span> </button> <button class="tab-item" data-tab="trains"> <i class="bi bi-train-front"></i> <span id="trainTab">Trains</span> </button> <button class="tab-item" data-tab="buses"> <i class="bi bi-bus-front"></i> <span id="busTab">Buses</span> </button>
+     </div>
+     <div class="booking-content"><!-- Flights Form -->
+      <div id="flightsPanel" class="tab-panel">
+       <div class="trip-options">
+        <div class="radio-choice"><input type="radio" id="oneway" name="tripType" value="oneway" checked> <label for="oneway">One Way</label>
+        </div>
+        <div class="radio-choice"><input type="radio" id="roundtrip" name="tripType" value="roundtrip"> <label for="roundtrip">Round Trip</label>
+        </div>
+        <div class="radio-choice"><input type="radio" id="multicity" name="tripType" value="multicity"> <label for="multicity">Multi City</label>
+        </div>
+       </div>
+       <div class="row g-3">
+        <div class="col-md-3">
+         <div class="form-field"><label class="field-label" for="fromCity">From</label> <i class="bi bi-geo-alt input-icon"></i> <input type="text" id="fromCity" class="field-input" placeholder="New York" aria-label="Departure city">
+         </div>
+        </div>
+        <div class="col-md-3">
+         <div class="form-field"><label class="field-label" for="toCity">To</label> <i class="bi bi-geo-alt-fill input-icon"></i> <input type="text" id="toCity" class="field-input" placeholder="Los Angeles" aria-label="Arrival city">
+         </div>
+        </div>
+        <div class="col-md-2">
+         <div class="form-field"><label class="field-label" for="departDate">Departure</label> <i class="bi bi-calendar-event input-icon"></i> <input type="date" id="departDate" class="field-input" aria-label="Departure date">
+         </div>
+        </div>
+        <div class="col-md-2">
+         <div class="form-field"><label class="field-label" for="returnDate">Return</label> <i class="bi bi-calendar-check input-icon"></i> <input type="date" id="returnDate" class="field-input" aria-label="Return date">
+         </div>
+        </div>
+        <div class="col-md-2">
+         <div class="form-field"><label class="field-label" for="travelers">Travelers</label> <i class="bi bi-people input-icon"></i> <select id="travelers" class="field-input" aria-label="Number of travelers"> <option>1 Traveler</option> <option>2 Travelers</option> <option>3 Travelers</option> <option>4+ Travelers</option> </select>
+         </div>
+        </div>
+       </div>
+       <div class="text-center mt-4"><button class="search-button" id="searchFlightsBtn">Search</button>
+       </div>
+      </div><!-- Hotels Form -->
+      <div id="hotelsPanel" class="tab-panel" style="display: none;">
+       <div class="row g-3">
+        <div class="col-md-4">
+         <div class="form-field"><label class="field-label" for="hotelCity">City / Hotel</label> <i class="bi bi-building input-icon"></i> <input type="text" id="hotelCity" class="field-input" placeholder="Enter destination" aria-label="Hotel destination">
+         </div>
+        </div>
+        <div class="col-md-3">
+         <div class="form-field"><label class="field-label" for="checkIn">Check-In</label> <i class="bi bi-calendar-event input-icon"></i> <input type="date" id="checkIn" class="field-input" aria-label="Check-in date">
+         </div>
+        </div>
+        <div class="col-md-3">
+         <div class="form-field"><label class="field-label" for="checkOut">Check-Out</label> <i class="bi bi-calendar-check input-icon"></i> <input type="date" id="checkOut" class="field-input" aria-label="Check-out date">
+         </div>
+        </div>
+        <div class="col-md-2">
+         <div class="form-field"><label class="field-label" for="rooms">Rooms</label> <i class="bi bi-door-open input-icon"></i> <select id="rooms" class="field-input" aria-label="Number of rooms"> <option>1 Room</option> <option>2 Rooms</option> <option>3 Rooms</option> <option>4+ Rooms</option> </select>
+         </div>
+        </div>
+       </div>
+       <div class="text-center mt-4"><button class="search-button" id="searchHotelsBtn">Search</button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Offers -->
+   <section class="offers-area">
+    <div class="container">
+     <h2 class="section-title text-center" id="offersHeading">Exclusive Travel Offers</h2>
+     <p class="section-subtitle text-center">Discover amazing deals and save on your next adventure</p>
+     <div class="row g-4">
+      <div class="col-md-4">
+       <div class="offer-box">
+        <div class="offer-visual" style="background: linear-gradient(135deg, #dbeafe 0%, #93c5fd 100%);">
+         <div class="offer-badge">
+          SAVE 40%
+         </div>
+         <svg viewbox="0 0 400 220" style="width: 100%; height: 100%;"><rect fill="#bfdbfe" width="400" height="220" /> <circle fill="#3b82f6" cx="80" cy="60" r="30" opacity="0.6" /> <circle fill="#60a5fa" cx="200" cy="80" r="40" opacity="0.5" /> <circle fill="#93c5fd" cx="320" cy="70" r="35" opacity="0.6" /> <path fill="#1e40af" d="M50,180 Q100,120 150,140 T250,130 T350,150 L350,220 L50,220 Z" opacity="0.8" /> <path fill="#2563eb" d="M80,200 L120,140 L100,140 L100,110 L140,110 L140,140 L120,140 L160,200 Z" opacity="0.9" /> <ellipse fill="white" cx="200" cy="50" rx="50" ry="15" opacity="0.3" /> <ellipse fill="white" cx="300" cy="40" rx="60" ry="18" opacity="0.25" />
+         </svg>
+        </div>
+        <div class="offer-details">
+         <h3 class="offer-title" id="offer1Title">Domestic Flight Deals</h3>
+         <p class="offer-text">Save up to 40% on select domestic routes. Book now and fly to your favorite destinations for less.</p><a href="#" class="offer-link"> View Deals <i class="bi bi-arrow-right"></i> </a>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="offer-box">
+        <div class="offer-visual" style="background: linear-gradient(135deg, #fef3c7 0%, #fcd34d 100%);">
+         <div class="offer-badge">
+          UP TO 50%
+         </div>
+         <svg viewbox="0 0 400 220" style="width: 100%; height: 100%;"><rect fill="#fde68a" width="400" height="220" /> <rect fill="#f59e0b" x="80" y="60" width="80" height="140" rx="4" /> <rect fill="#d97706" x="180" y="40" width="100" height="160" rx="4" /> <rect fill="#f59e0b" x="300" y="80" width="70" height="120" rx="4" /> <rect fill="#1e293b" x="90" y="80" width="15" height="20" rx="2" /> <rect fill="#1e293b" x="115" y="80" width="15" height="20" rx="2" /> <rect fill="#1e293b" x="140" y="80" width="15" height="20" rx="2" /> <rect fill="#1e293b" x="90" y="120" width="15" height="20" rx="2" /> <rect fill="#1e293b" x="115" y="120" width="15" height="20" rx="2" /> <rect fill="#1e293b" x="140" y="120" width="15" height="20" rx="2" /> <rect fill="#fbbf24" x="200" y="60" width="20" height="25" rx="2" /> <rect fill="#fbbf24" x="230" y="60" width="20" height="25" rx="2" /> <rect fill="#fbbf24" x="260" y="60" width="20" height="25" rx="2" /> <rect fill="#64748b" y="200" width="400" height="20" /> <circle fill="#fbbf24" cx="50" cy="40" r="25" opacity="0.7" /> <path fill="#fef3c7" d="M45,35 L50,25 L55,35 L50,30 Z" />
+         </svg>
+        </div>
+        <div class="offer-details">
+         <h3 class="offer-title" id="offer2Title">Hotel Discounts</h3>
+         <p class="offer-text">Enjoy massive savings on hotels worldwide. Luxury stays at budget prices with our exclusive offers.</p><a href="#" class="offer-link"> Browse Hotels <i class="bi bi-arrow-right"></i> </a>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="offer-box">
+        <div class="offer-visual" style="background: linear-gradient(135deg, #d1fae5 0%, #6ee7b7 100%);">
+         <div class="offer-badge">
+          SPECIAL
+         </div>
+         <svg viewbox="0 0 400 220" style="width: 100%; height: 100%;"><rect fill="#a7f3d0" width="400" height="220" /> <ellipse fill="#10b981" cx="200" cy="180" rx="150" ry="40" opacity="0.6" /> <path fill="#059669" d="M100,180 Q120,100 180,140 Q220,160 280,120 Q320,100 340,180" opacity="0.7" /> <rect fill="#8b4513" x="80" y="150" width="15" height="40" /> <ellipse fill="#16a34a" cx="87" cy="140" rx="35" ry="40" opacity="0.8" /> <rect fill="#8b4513" x="305" y="140" width="15" height="50" /> <ellipse fill="#16a34a" cx="312" cy="130" rx="40" ry="45" opacity="0.8" /> <circle fill="#fbbf24" cx="80" cy="50" r="35" /> <path fill="#fef3c7" d="M75,45 L80,35 L85,45 L80,40 Z" /> <path fill="#ffffff" cx="150" cy="60" d="M150,60 Q160,50 170,60 T190,60" opacity="0.6" stroke="white" stroke-width="3" /> <path fill="#ffffff" cx="250" cy="50" d="M250,50 Q270,40 290,50" opacity="0.5" stroke="white" stroke-width="3" />
+         </svg>
+        </div>
+        <div class="offer-details">
+         <h3 class="offer-title" id="offer3Title">Holiday Packages</h3>
+         <p class="offer-text">All-inclusive holiday packages with flights, hotels, and activities. Create unforgettable memories.</p><a href="#" class="offer-link"> Explore Packages <i class="bi bi-arrow-right"></i> </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Destinations -->
+   <section class="destinations-area">
+    <div class="container">
+     <h2 class="section-title text-center">Popular Destinations</h2>
+     <p class="section-subtitle text-center">Discover breathtaking places around the world</p>
+     <div class="row g-4">
+      <div class="col-md-4">
+       <div class="destination-box">
+        <svg class="destination-visual" viewbox="0 0 400 320"><defs>
+          <lineargradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#38bdf8;stop-opacity:1" />
+          </lineargradient>
+          <lineargradient id="beachGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#fde68a;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#fbbf24;stop-opacity:1" />
+          </lineargradient>
+         </defs> <rect fill="url(#skyGrad)" width="400" height="320" /> <circle fill="#fef08a" cx="350" cy="50" r="40" opacity="0.9" /> <ellipse fill="white" cx="100" cy="60" rx="50" ry="20" opacity="0.6" /> <ellipse fill="white" cx="300" cy="80" rx="60" ry="25" opacity="0.5" /> <path fill="#0369a1" d="M0,180 Q100,160 200,180 T400,180 L400,320 L0,320 Z" opacity="0.8" /> <path fill="#0284c7" d="M0,200 Q150,185 300,200 T400,200 L400,320 L0,320 Z" opacity="0.6" /> <path fill="url(#beachGrad)" d="M0,250 Q200,230 400,250 L400,320 L0,320 Z" /> <ellipse fill="#ef4444" cx="80" cy="265" rx="8" ry="8" /> <rect fill="#78350f" x="75" y="270" width="10" height="25" /> <path fill="#dc2626" d="M70,265 Q80,255 90,265" fill-opacity="0.8" /> <rect fill="#1e3a8a" x="300" y="240" width="30" height="40" rx="2" /> <rect fill="#3b82f6" x="335" y="235" width="35" height="45" rx="2" /> <rect fill="white" cx="310" cy="250" width="8" height="10" rx="1" /> <rect fill="white" cx="345" cy="245" width="10" height="12" rx="1" />
+        </svg>
+        <div class="destination-info">
+         <h3 class="destination-name">Tropical Paradise</h3>
+         <p class="destination-price">From $599 per person</p>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="destination-box">
+        <svg class="destination-visual" viewbox="0 0 400 320"><defs>
+          <lineargradient id="mountainSky" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+          </lineargradient>
+         </defs> <rect fill="url(#mountainSky)" width="400" height="320" /> <ellipse fill="#f0f9ff" cx="120" cy="80" rx="40" ry="15" opacity="0.4" /> <ellipse fill="#f0f9ff" cx="280" cy="60" rx="50" ry="18" opacity="0.4" /> <path fill="#475569" d="M0,250 L100,120 L200,250 Z" /> <path fill="#64748b" d="M80,250 L180,100 L280,250 Z" /> <path fill="#475569" d="M200,250 L300,140 L400,250 Z" /> <path fill="#f8fafc" d="M180,100 L180,130 L200,115 Z" /> <path fill="#f8fafc" d="M300,140 L300,165 L315,152 Z" /> <path fill="#16a34a" d="M0,250 L400,250 L400,320 L0,320 Z" /> <rect fill="#78350f" x="50" y="260" width="10" height="30" /> <ellipse fill="#22c55e" cx="55" cy="255" rx="18" ry="25" />
+        </svg>
+        <div class="destination-info">
+         <h3 class="destination-name">Mountain Retreats</h3>
+         <p class="destination-price">From $449 per person</p>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="destination-box">
+        <svg class="destination-visual" viewbox="0 0 400 320"><defs>
+          <lineargradient id="citySky" x1="0%" y1="0%" x2="0%" y2="100%">
+           <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#a78bfa;stop-opacity:1" />
+          </lineargradient>
+         </defs> <rect fill="url(#citySky)" width="400" height="320" /> <circle fill="#fef08a" cx="100" cy="60" r="30" opacity="0.7" /> <rect fill="#1e293b" x="50" y="180" width="60" height="140" rx="2" /> <rect fill="#334155" x="130" y="150" width="80" height="170" rx="2" /> <rect fill="#1e293b" x="230" y="170" width="70" height="150" rx="2" /> <rect fill="#475569" x="320" y="200" width="60" height="120" rx="2" /> <rect fill="#fbbf24" x="60" y="200" width="12" height="18" rx="1" /> <rect fill="#fbbf24" x="80" y="200" width="12" height="18" rx="1" /> <rect fill="#fbbf24" x="60" y="230" width="12" height="18" rx="1" /> <rect fill="#fbbf24" x="80" y="230" width="12" height="18" rx="1" /> <rect fill="#fbbf24" x="150" y="170" width="15" height="22" rx="1" /> <rect fill="#fbbf24" x="175" y="170" width="15" height="22" rx="1" /> <rect fill="#fbbf24" x="150" y="210" width="15" height="22" rx="1" /> <rect fill="#fbbf24" x="175" y="210" width="15" height="22" rx="1" /> <rect fill="#64748b" y="310" width="400" height="10" />
+        </svg>
+        <div class="destination-info">
+         <h3 class="destination-name">Urban Adventures</h3>
+         <p class="destination-price">From $349 per person</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Features -->
+   <section class="features-area">
+    <div class="container">
+     <h2 class="section-title text-center">Why Choose TravelWings</h2>
+     <p class="section-subtitle text-center">Experience hassle-free travel with our premium services</p>
+     <div class="row g-4">
+      <div class="col-md-4">
+       <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-shield-check"></i>
+        </div>
+        <h3 class="feature-name">Secure Booking</h3>
+        <p class="feature-info">Your transactions are protected with bank-level security. Book with confidence and peace of mind.</p>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-tag"></i>
+        </div>
+        <h3 class="feature-name">Best Price Guarantee</h3>
+        <p class="feature-info">We match any lower price you find. Get the best deals on flights, hotels, and packages.</p>
+       </div>
+      </div>
+      <div class="col-md-4">
+       <div class="feature-item">
+        <div class="feature-icon"><i class="bi bi-headset"></i>
+        </div>
+        <h3 class="feature-name">24/7 Support</h3>
+        <p class="feature-info">Our dedicated team is always here to help. Reach us anytime via phone, email, or chat.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="main-footer">
+    <div class="container">
+     <div class="row g-4">
+      <div class="col-md-3">
+       <h4 class="footer-heading">Company</h4>
+       <ul class="footer-links">
+        <li><a href="#" class="footer-link">About Us</a></li>
+        <li><a href="#" class="footer-link">Careers</a></li>
+        <li><a href="#" class="footer-link">Press</a></li>
+        <li><a href="#" class="footer-link">Blog</a></li>
+       </ul>
+      </div>
+      <div class="col-md-3">
+       <h4 class="footer-heading">Support</h4>
+       <ul class="footer-links">
+        <li><a href="#" class="footer-link">Help Center</a></li>
+        <li><a href="#" class="footer-link">Contact Us</a></li>
+        <li><a href="#" class="footer-link">FAQs</a></li>
+        <li><a href="#" class="footer-link">Cancellations</a></li>
+       </ul>
+      </div>
+      <div class="col-md-3">
+       <h4 class="footer-heading">Services</h4>
+       <ul class="footer-links">
+        <li><a href="#" class="footer-link">Flights</a></li>
+        <li><a href="#" class="footer-link">Hotels</a></li>
+        <li><a href="#" class="footer-link">Holiday Packages</a></li>
+        <li><a href="#" class="footer-link">Travel Insurance</a></li>
+       </ul>
+      </div>
+      <div class="col-md-3">
+       <h4 class="footer-heading">Legal</h4>
+       <ul class="footer-links">
+        <li><a href="#" class="footer-link">Terms of Service</a></li>
+        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+        <li><a href="#" class="footer-link">Cookie Policy</a></li>
+        <li><a href="#" class="footer-link">Disclaimer</a></li>
+       </ul>
+      </div>
+     </div>
+     <div class="footer-bottom">
+      <div class="social-links"><a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a> <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a> <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a> <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      </div>
+      <p>© 2024 TravelWings. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const defaultConfig = {
+      site_name: "TravelWings",
+      tagline: "Your trusted travel partner for memorable journeys",
+      hero_heading: "Explore the World with Confidence",
+      hero_subheading: "Book flights, hotels, and holiday packages at unbeatable prices",
+      flight_tab: "Flights",
+      hotel_tab: "Hotels",
+      train_tab: "Trains",
+      bus_tab: "Buses",
+      search_button: "SEARCH",
+      offers_heading: "Exclusive Travel Offers",
+      offer1_title: "Domestic Flight Deals",
+      offer2_title: "Hotel Discounts",
+      offer3_title: "Holiday Packages",
+      background_color: "#f5f7fa",
+      header_color: "#1e40af",
+      card_color: "#ffffff",
+      primary_color: "#1e40af",
+      accent_color: "#3b82f6",
+      font_family: "system-ui",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`;
+      
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+      document.body.style.fontSize = `${fontSize}px`;
+      
+      document.getElementById('siteName').textContent = config.site_name || defaultConfig.site_name;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('heroHeading').textContent = config.hero_heading || defaultConfig.hero_heading;
+      document.getElementById('heroSubheading').textContent = config.hero_subheading || defaultConfig.hero_subheading;
+      document.getElementById('flightTab').textContent = config.flight_tab || defaultConfig.flight_tab;
+      document.getElementById('hotelTab').textContent = config.hotel_tab || defaultConfig.hotel_tab;
+      document.getElementById('trainTab').textContent = config.train_tab || defaultConfig.train_tab;
+      document.getElementById('busTab').textContent = config.bus_tab || defaultConfig.bus_tab;
+      
+      const searchBtns = document.querySelectorAll('.search-button');
+      searchBtns.forEach(btn => {
+        btn.textContent = config.search_button || defaultConfig.search_button;
+      });
+      
+      document.getElementById('offersHeading').textContent = config.offers_heading || defaultConfig.offers_heading;
+      document.getElementById('offer1Title').textContent = config.offer1_title || defaultConfig.offer1_title;
+      document.getElementById('offer2Title').textContent = config.offer2_title || defaultConfig.offer2_title;
+      document.getElementById('offer3Title').textContent = config.offer3_title || defaultConfig.offer3_title;
+      
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const headerColor = config.header_color || defaultConfig.header_color;
+      const cardColor = config.card_color || defaultConfig.card_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      
+      document.querySelector('.page-container').style.background = backgroundColor;
+      
+      const mainHeader = document.querySelector('.main-header');
+      mainHeader.style.background = `linear-gradient(135deg, ${headerColor} 0%, ${accentColor} 100%)`;
+      
+      const heroArea = document.querySelector('.hero-area');
+      heroArea.style.background = `linear-gradient(135deg, #0f172a 0%, ${headerColor} 50%, ${accentColor} 100%)`;
+      
+      document.querySelectorAll('.booking-card, .offer-box, .feature-item').forEach(card => {
+        card.style.background = cardColor;
+      });
+      
+      document.querySelectorAll('.tab-item.active').forEach(tab => {
+        tab.style.color = primaryColor;
+        tab.style.borderBottomColor = primaryColor;
+        tab.style.background = cardColor;
+      });
+      
+      document.querySelectorAll('.input-icon').forEach(icon => {
+        icon.style.color = primaryColor;
+      });
+      
+      document.querySelectorAll('.search-button').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${accentColor} 100%)`;
+      });
+      
+      document.querySelectorAll('.brand-icon').forEach(icon => {
+        icon.style.color = headerColor;
+      });
+      
+      document.querySelectorAll('.feature-icon').forEach(icon => {
+        icon.style.color = primaryColor;
+      });
+      
+      document.querySelectorAll('.offer-link').forEach(link => {
+        link.style.color = primaryColor;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.header_color || defaultConfig.header_color,
+              set: (value) => {
+                config.header_color = value;
+                window.elementSdk.setConfig({ header_color: value });
+              }
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => {
+                config.primary_color = value;
+                window.elementSdk.setConfig({ primary_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["site_name", config.site_name || defaultConfig.site_name],
+          ["tagline", config.tagline || defaultConfig.tagline],
+          ["hero_heading", config.hero_heading || defaultConfig.hero_heading],
+          ["hero_subheading", config.hero_subheading || defaultConfig.hero_subheading],
+          ["flight_tab", config.flight_tab || defaultConfig.flight_tab],
+          ["hotel_tab", config.hotel_tab || defaultConfig.hotel_tab],
+          ["train_tab", config.train_tab || defaultConfig.train_tab],
+          ["bus_tab", config.bus_tab || defaultConfig.bus_tab],
+          ["search_button", config.search_button || defaultConfig.search_button],
+          ["offers_heading", config.offers_heading || defaultConfig.offers_heading],
+          ["offer1_title", config.offer1_title || defaultConfig.offer1_title],
+          ["offer2_title", config.offer2_title || defaultConfig.offer2_title],
+          ["offer3_title", config.offer3_title || defaultConfig.offer3_title]
+        ])
+      });
+    }
+
+    // Tab Switching
+    document.querySelectorAll('.tab-item').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.style.display = 'none');
+        
+        const tabName = this.getAttribute('data-tab');
+        if (tabName === 'flights') {
+          document.getElementById('flightsPanel').style.display = 'block';
+        } else if (tabName === 'hotels') {
+          document.getElementById('hotelsPanel').style.display = 'block';
+        }
+      });
+    });
+
+    // Notification Toast
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.className = 'toast-notify';
+      toast.innerHTML = `
+        <i class="bi bi-check-circle-fill toast-icon"></i>
+        <span class="toast-text">${message}</span>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.remove();
+      }, 3500);
+    }
+
+    document.getElementById('searchFlightsBtn').addEventListener('click', function() {
+      showToast('Searching for the best flight deals...');
+    });
+
+    document.getElementById('searchHotelsBtn').addEventListener('click', function() {
+      showToast('Finding perfect hotels for you...');
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b5f4adfd12a3989',t:'MTc2NzA3NDE3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
